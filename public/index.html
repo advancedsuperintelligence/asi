@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>@advancedsuperintelligence | Open AI Science, 3D Worlds &amp; Frontier Tech</title>
+  <meta name="description" content="Personal hub for @advancedsuperintelligence: open-source AI science, virtual cells, formal math benchmarks, living 3D worlds, head-tracked spatial displays, and daily frontier tech briefings.">
+  <meta property="og:title" content="@advancedsuperintelligence | Open AI Science & 3D Worlds">
+  <meta property="og:description" content="Turning AI agents into open science, math proofs, virtual cells, living 3D worlds, and daily frontier tech briefings. Explore all 16 live web apps.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@SexyTechNews">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem("asi_hub_theme");
+        if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <img src="/favicon.svg" alt="ASI emblem" width="34" height="34">
+      <div>
+        <div class="brand-handle">@advancedsuperintelligence</div>
+        <div class="brand-sub">Open AI Science · 3D Worlds · Frontier Tech</div>
+      </div>
+    </a>
+    <nav class="top-actions" aria-label="Primary actions">
+      <a class="pill" href="#flagships">Flagships</a>
+      <a class="pill" href="#directory">All Projects</a>
+      <a class="pill" href="#channels">Channels</a>
+      <button type="button" class="pill" id="theme-toggle">Light Mode</button>
+    </nav>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div class="hero-kicker">Autonomous Agents · Public-Domain Science · Real-Time 3D</div>
+      <h1 class="hero-title">Turning AI agents into open science, living 3D worlds, and daily frontier tech signal.</h1>
+      <p class="hero-copy">
+        Independent frontier-tech builder shipping public-domain platforms where AI models and swarms do real work:
+        simulating virtual cells for open biology, pushing formal math and combinatorial benchmarks, illuminating how
+        civilization works in 3D, hacking head-coupled spatial displays, and publishing daily AI and tech video briefings.
+      </p>
+
+      <div class="hero-stats" aria-label="Portfolio highlights">
+        <div class="stat"><b id="stat-total">16</b><span>Live Web Apps</span></div>
+        <div class="stat"><b>0BSD / CC0</b><span>Open Public Domain</span></div>
+        <div class="stat"><b>AI Swarms</b><span>Real-Time 3D &amp; Science</span></div>
+        <div class="stat"><b>Daily</b><span>Tech &amp; AI Briefings</span></div>
+      </div>
+
+      <div class="hero-links" id="channels">
+        <a class="btn primary" href="https://skybench.advancedsuperintelligence.workers.dev/" target="_blank" rel="noopener noreferrer">&#9654; Launch SkyBench 3D</a>
+        <a class="btn" href="https://x.com/SexyTechNews" target="_blank" rel="noopener noreferrer">X (@SexyTechNews) &#8599;</a>
+        <a class="btn" href="https://www.youtube.com/channel/UCgyr_V9a7HG1Oo9waxb16Rg" target="_blank" rel="noopener noreferrer">YouTube (ASI) &#8599;</a>
+        <a class="btn" href="https://github.com/advancedsuperintelligence" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        <a class="btn" href="https://gitlab.com/advancedsuperintelligence/three-headview" target="_blank" rel="noopener noreferrer">GitLab (three-headview) &#8599;</a>
+        <a class="btn" href="mailto:advancedsuperintelligence@gmail.com">Contact &#8599;</a>
+      </div>
+    </section>
+
+    <section class="section" id="flagships">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Featured Platforms</div>
+          <h2>Flagship AI Science &amp; 3D Worlds</h2>
+        </div>
+        <p class="section-note">Live edge-hosted platforms built for autonomous AI agents, open researchers, and curious humans.</p>
+      </div>
+      <div class="flagship-grid" id="flagship-grid"></div>
+    </section>
+
+    <section class="section" id="directory">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Complete Live Directory</div>
+          <h2>All 16 Deployed Websites &amp; Apps</h2>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="project-search" placeholder="Filter by title, tech, or topic..." aria-label="Filter projects">
+        </div>
+      </div>
+
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter projects by category"></div>
+      <div class="project-grid" id="project-grid"></div>
+    </section>
+
+    <section class="section focus-band">
+      <div class="focus-card">
+        <div class="section-kicker">Core Obsessions</div>
+        <h3>What I Build &amp; Track</h3>
+        <div class="topic-grid">
+          <div class="topic">
+            <b>Frontier &amp; Local AI Swarms</b>
+            <p>Testing what real models can actually ship in live 3D, formal Lean 4 proofs, and multi-agent pipelines instead of benchmarks on paper.</p>
+          </div>
+          <div class="topic">
+            <b>Open Biology &amp; Longevity</b>
+            <p>Distributed virtual-cell perturbation modeling, wet-lab calibration, and mechanisms that move human healthspan forward.</p>
+          </div>
+          <div class="topic">
+            <b>Spatial 3D &amp; Portal Displays</b>
+            <p>Off-axis head-coupled perspective turning ordinary screens into true 3D windows with positional parallax.</p>
+          </div>
+          <div class="topic">
+            <b>Robotics, FSD &amp; Physics</b>
+            <p>Tracking autonomous driving, embodied robotics, cosmology, and first-principles engineering mechanisms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div><strong>@advancedsuperintelligence</strong> · Built &amp; hosted on Cloudflare edge · Open code (0BSD) &amp; data (CC0-1.0)</div>
+    <div class="footer-links">
+      <a href="https://x.com/SexyTechNews" target="_blank" rel="noopener noreferrer">@SexyTechNews</a>
+      <a href="https://github.com/advancedsuperintelligence" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://gitlab.com/advancedsuperintelligence/three-headview" target="_blank" rel="noopener noreferrer">GitLab</a>
+      <a href="mailto:advancedsuperintelligence@gmail.com">advancedsuperintelligence@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
