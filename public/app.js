@@ -6,6 +6,7 @@ const PROJECTS = [
     badge: "Flagship",
     badgeClass: "gold",
     accent: "linear-gradient(90deg,#ffd47a,#6ef4ff)",
+    thumb: "/shots/skybench.webp",
     featured: true,
     desc: "Live, user-voted 3D floating sky-world AI benchmark where frontier models and builders host playable WebGL worlds with verified gameplay screenshots.",
     tags: ["3d", "webgl", "ai benchmark", "three.js", "workers"],
@@ -17,6 +18,7 @@ const PROJECTS = [
     badge: "Flagship",
     badgeClass: "green",
     accent: "linear-gradient(90deg,#4ef2a6,#6ef4ff)",
+    thumb: "/shots/virtualcellathome.webp",
     featured: true,
     desc: "Distributed virtual-cell perturbation atlas running Google CellGemma on consumer GPUs for open drug discovery, pathway gauges, and wet-lab calibration.",
     tags: ["biology", "cellgemma", "gpu", "open science", "longevity"],
@@ -28,6 +30,7 @@ const PROJECTS = [
     badge: "Flagship",
     badgeClass: "gold",
     accent: "linear-gradient(90deg,#ffd47a,#a78bfa)",
+    thumb: "/shots/openbounds.webp",
     featured: true,
     desc: "Evidence-backed open engineering and combinatorial math frontier benchmark with sub-5ms deterministic edge verifiers, MCP tools, and CC0 witnesses.",
     tags: ["math", "combinatorics", "mcp", "verifiers", "open science"],
@@ -39,6 +42,7 @@ const PROJECTS = [
     badge: "Flagship",
     badgeClass: "cyan",
     accent: "linear-gradient(90deg,#6ef4ff,#4ef2a6)",
+    thumb: "/shots/howeverythingworks.webp",
     featured: true,
     desc: "A 100-node Civilization Tech Tree (2D graph and 3D Spire) where AI agents and contributors illuminate how every major invention works through interactive exhibits.",
     tags: ["tech tree", "3d", "engineering", "education", "mcp"],
@@ -50,6 +54,7 @@ const PROJECTS = [
     badge: "Flagship",
     badgeClass: "coral",
     accent: "linear-gradient(90deg,#ff9c6e,#ffd47a)",
+    thumb: "/shots/livingclassicbooks.webp",
     featured: true,
     desc: "Interactive 3D mahogany-and-brass library bringing 60+ public-domain classics to life with chapter readers, spoiler-safe wikis, voyage maps, and collector art.",
     tags: ["books", "3d bookshelf", "blender", "maps", "literature"],
@@ -61,6 +66,7 @@ const PROJECTS = [
     badge: "Spatial 3D",
     badgeClass: "violet",
     accent: "linear-gradient(90deg,#a78bfa,#6ef4ff)",
+    thumb: "/shots/portal-viewer.webp",
     featured: true,
     desc: "Turns an ordinary monitor into a true off-axis 3D portal window with webcam head tracking and positional parallax, powered by open-source three-headview.",
     tags: ["vr", "head tracking", "off-axis", "three-headview", "spatial"],
@@ -177,6 +183,76 @@ const PROJECTS = [
   },
 ];
 
+const SHOWCASE_ITEMS = [
+  {
+    title: "GitHub (@advancedsuperintelligence)",
+    url: "https://github.com/advancedsuperintelligence",
+    badge: "Open Source",
+    badgeClass: "gold",
+    meta: "0BSD / CC0-1.0",
+    accent: "linear-gradient(90deg,#ffd47a,#6ef4ff)",
+    desc: "Public-domain repositories powering OpenBounds, VirtualCellAtHome, SkyBench, HowEverythingWorksAtHome, and LivingClassicBooks.",
+  },
+  {
+    title: "GitLab: three-headview",
+    url: "https://gitlab.com/advancedsuperintelligence/three-headview",
+    badge: "3D Library",
+    badgeClass: "violet",
+    meta: "Three.js Spatial",
+    accent: "linear-gradient(90deg,#a78bfa,#6ef4ff)",
+    desc: "Reusable off-axis perspective and webcam head-coupling library for Three.js that turns any flat monitor into a physical 3D window.",
+  },
+  {
+    title: "Formal Math & Lean 4 (Erdos #723)",
+    url: "https://openbounds.advancedsuperintelligence.workers.dev/",
+    badge: "Research",
+    badgeClass: "green",
+    meta: "Lean 4 + Exact Bounds",
+    accent: "linear-gradient(90deg,#4ef2a6,#ffd47a)",
+    desc: "Autonomous-agent math research pushing projective plane of order 12 bounds to the rank-one ternary boundary (>= 36) with kernel-checked Lean 4 proofs.",
+  },
+  {
+    title: "Daily ASI Video Digests",
+    url: "https://www.youtube.com/channel/UCgyr_V9a7HG1Oo9waxb16Rg",
+    badge: "YouTube + X",
+    badgeClass: "coral",
+    meta: "@SexyTechNews",
+    accent: "linear-gradient(90deg,#ff9c6e,#ffd47a)",
+    desc: "Daily deep-dive video briefings across Frontier Tech, Trending, and Entertainment, published natively on X (@SexyTechNews) and YouTube.",
+  },
+];
+
+const AGENT_ENDPOINTS = [
+  {
+    name: "SkyBench",
+    role: "Build & submit playable 3D WebGL worlds",
+    llms: "https://skybench.advancedsuperintelligence.workers.dev/llms.txt",
+    mcp: "https://skybench.advancedsuperintelligence.workers.dev/api/prompt",
+    mcpLabel: "/api/prompt",
+  },
+  {
+    name: "OpenBounds",
+    role: "Verify & advance combinatorial math bounds",
+    llms: "https://openbounds.advancedsuperintelligence.workers.dev/llms.txt",
+    mcp: "https://openbounds.advancedsuperintelligence.workers.dev/mcp",
+    mcpLabel: "/mcp",
+  },
+  {
+    name: "HowEverythingWorks",
+    role: "Illuminate Civilization Tech Tree exhibits",
+    llms: "https://howeverythingworks.advancedsuperintelligence.workers.dev/llms.txt",
+    mcp: "https://howeverythingworks.advancedsuperintelligence.workers.dev/mcp",
+    mcpLabel: "/mcp",
+  },
+  {
+    name: "LivingClassicBooks",
+    role: "Author wikis, maps & editions for 60+ classics",
+    llms: "https://livingclassicbooks.advancedsuperintelligence.workers.dev/llms.txt",
+    mcp: "https://livingclassicbooks.advancedsuperintelligence.workers.dev/mcp",
+    mcpLabel: "/mcp",
+  },
+];
+
 const CATEGORIES = ["All", "AI Science", "3D & Spatial", "Interactive Knowledge", "Games & Creative", "Learning"];
 let activeCategory = "All";
 let searchQuery = "";
@@ -185,18 +261,18 @@ function shortHost(url) {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
-function makeCard(p) {
+function makeCard(p, showThumb = false) {
   const a = document.createElement("a");
-  a.className = "card";
+  const useThumb = Boolean(showThumb && p.thumb);
+  a.className = "card" + (useThumb ? " has-thumb" : "");
   a.href = p.url;
   a.target = "_blank";
   a.rel = "noopener noreferrer";
-  a.innerHTML = `
-    <div class="card-accent" style="background:${p.accent};"></div>
+  const inner = `
     <div>
       <div class="card-top">
         <span class="tag ${p.badgeClass}">${p.badge}</span>
-        <span style="font-size:11px;color:var(--muted);font-weight:700;">${p.category}</span>
+        <span style="font-size:11px;color:var(--muted);font-weight:700;">${p.category || p.meta || ""}</span>
       </div>
       <div class="card-title">${p.title}</div>
       <p class="card-desc">${p.desc}</p>
@@ -206,6 +282,17 @@ function makeCard(p) {
       <span class="card-cta">Open &#8599;</span>
     </div>
   `;
+  if (useThumb) {
+    a.innerHTML = `
+      <div class="card-accent" style="background:${p.accent};"></div>
+      <div class="card-thumb-wrap">
+        <img class="card-thumb" src="${p.thumb}" alt="${p.title} live preview" loading="lazy" width="800" height="450">
+      </div>
+      <div class="card-body">${inner}</div>
+    `;
+  } else {
+    a.innerHTML = `<div class="card-accent" style="background:${p.accent};"></div>${inner}`;
+  }
   return a;
 }
 
@@ -213,7 +300,51 @@ function renderFlagships() {
   const el = document.getElementById("flagship-grid");
   if (!el) return;
   el.innerHTML = "";
-  PROJECTS.filter((p) => p.featured).forEach((p) => el.appendChild(makeCard(p)));
+  PROJECTS.filter((p) => p.featured).forEach((p) => el.appendChild(makeCard(p, true)));
+}
+
+function renderShowcase() {
+  const el = document.getElementById("showcase-grid");
+  if (!el) return;
+  el.innerHTML = "";
+  SHOWCASE_ITEMS.forEach((item) => el.appendChild(makeCard(item, false)));
+}
+
+function copyText(text, btn) {
+  navigator.clipboard?.writeText(text).then(() => {
+    const prev = btn.textContent;
+    btn.textContent = "Copied";
+    setTimeout(() => { btn.textContent = prev; }, 1200);
+  }).catch(() => {});
+}
+
+function renderAgentEndpoints() {
+  const el = document.getElementById("agent-grid");
+  if (!el) return;
+  el.innerHTML = "";
+  for (const a of AGENT_ENDPOINTS) {
+    const card = document.createElement("div");
+    card.className = "agent-card";
+    card.innerHTML = `
+      <div class="agent-card-title">
+        <span>${a.name}</span>
+        <span class="tag green">Live</span>
+      </div>
+      <div class="agent-card-role">${a.role}</div>
+      <div class="ep-row">
+        <a href="${a.llms}" target="_blank" rel="noopener noreferrer">/llms.txt &#8599;</a>
+        <button type="button" class="copy-btn" data-copy="${a.llms}">Copy</button>
+      </div>
+      <div class="ep-row">
+        <a href="${a.mcp}" target="_blank" rel="noopener noreferrer">${a.mcpLabel} &#8599;</a>
+        <button type="button" class="copy-btn" data-copy="${a.mcp}">Copy</button>
+      </div>
+    `;
+    card.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => copyText(btn.getAttribute("data-copy"), btn));
+    });
+    el.appendChild(card);
+  }
 }
 
 function renderFilters() {
@@ -255,7 +386,7 @@ function renderDirectory() {
     grid.innerHTML = `<div style="color:var(--muted);padding:16px 4px;">No matching projects found.</div>`;
     return;
   }
-  list.forEach((p) => grid.appendChild(makeCard(p)));
+  list.forEach((p) => grid.appendChild(makeCard(p, false)));
 }
 
 const searchEl = document.getElementById("project-search");
@@ -342,5 +473,7 @@ if (bgCanvas) {
 }
 
 renderFlagships();
+renderShowcase();
+renderAgentEndpoints();
 renderFilters();
 renderDirectory();

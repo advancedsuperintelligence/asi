@@ -185,7 +185,7 @@ body {
   margin-top: 24px;
 }
 
-.section { margin-top: 50px; }
+.section { margin-top: 52px; }
 .section-head {
   display: flex;
   align-items: flex-end;
@@ -199,11 +199,17 @@ body {
   font-weight: 800;
   letter-spacing: -0.02em;
 }
-.section-note { font-size: 13.5px; color: var(--muted); max-width: 420px; }
+.section-note { font-size: 13.5px; color: var(--muted); max-width: 440px; }
 
 .flagship-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 16px;
 }
 
@@ -224,6 +230,31 @@ body {
   position: relative;
   overflow: hidden;
 }
+.card.has-thumb { padding: 0; gap: 0; }
+.card.has-thumb .card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 17px 20px 19px;
+  flex: 1;
+}
+.card-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0a1020;
+  border-bottom: 1px solid var(--border);
+}
+.card-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.32s ease;
+}
+.card:hover .card-thumb { transform: scale(1.04); }
 .card:hover {
   transform: translateY(-3px);
   border-color: var(--border-strong);
@@ -234,6 +265,7 @@ body {
   left: 0;
   right: 0;
   height: 3px;
+  z-index: 2;
 }
 .card-top {
   display: flex;
@@ -271,6 +303,77 @@ body {
 }
 .card-url { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card-cta { color: var(--cyan); font-weight: 800; white-space: nowrap; }
+
+/* AI Agent Endpoints Strip */
+.agent-strip {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  padding: 26px 28px;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+}
+.agent-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.agent-head h2 { font-size: clamp(20px, 2.3vw, 26px); font-weight: 800; }
+.agent-sub { font-size: 13.5px; color: var(--muted); margin-top: 5px; max-width: 720px; }
+.agent-sub code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(110, 244, 255, 0.12);
+  color: var(--cyan);
+}
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+.agent-card {
+  background: rgba(132, 178, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.agent-card-title { font-size: 14.5px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.agent-card-role { font-size: 12px; color: var(--muted); }
+.ep-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: rgba(7, 11, 22, 0.45);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 5px 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+html[data-theme="light"] .ep-row { background: rgba(15, 26, 51, 0.05); }
+.ep-row a { color: var(--cyan); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ep-row a:hover { text-decoration: underline; }
+.copy-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.copy-btn:hover { border-color: var(--cyan); color: var(--cyan); }
 
 .search-wrap input {
   width: min(300px, 100%);
@@ -358,6 +461,6 @@ body {
 
 @media (max-width: 700px) {
   .topbar { padding: 10px 14px; }
-  .hero { padding: 24px 20px; }
+  .hero, .agent-strip { padding: 24px 18px; }
   .wrap { padding: 26px 14px 48px; }
 }
