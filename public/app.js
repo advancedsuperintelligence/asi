@@ -78,6 +78,7 @@ const PROJECTS = [
     badge: "Archive",
     badgeClass: "coral",
     accent: "linear-gradient(90deg,#ff9c6e,#ff6b8b)",
+    thumb: "/shots/the-crawl-index.webp",
     featured: false,
     desc: "Visual encyclopedia, floor-by-floor scene index, and curated artwork archive cataloging the characters, chaos, and lore of Dungeon Crawler Carl.",
     tags: ["dungeon crawler carl", "wiki", "artwork", "fantasy", "litrpg"],
@@ -89,6 +90,7 @@ const PROJECTS = [
     badge: "Timeline",
     badgeClass: "cyan",
     accent: "linear-gradient(90deg,#6ef4ff,#8b7dff)",
+    thumb: "/shots/pause-ai-timeline.webp",
     featured: false,
     desc: "Interactive chronological explorer mapping key milestones, frontier capability leaps, and AI safety debates across modern AI history.",
     tags: ["ai", "timeline", "history", "safety"],
@@ -100,6 +102,7 @@ const PROJECTS = [
     badge: "Game",
     badgeClass: "gold",
     accent: "linear-gradient(90deg,#ffd47a,#ff9c6e)",
+    thumb: "/shots/gods-whisper-clicker.webp",
     featured: false,
     desc: "Philosophical browser incremental game exploring mythic scale, cosmic progression, and emergent mechanics with instant local saves.",
     tags: ["game", "clicker", "incremental", "browser"],
@@ -111,6 +114,7 @@ const PROJECTS = [
     badge: "Tool",
     badgeClass: "violet",
     accent: "linear-gradient(90deg,#a78bfa,#6ef4ff)",
+    thumb: "/shots/threadline-plot-editor.webp",
     featured: false,
     desc: "Visual multi-thread story and plot architecture studio for mapping character arcs, branching timelines, and scene beats with zero sign-in.",
     tags: ["writing", "plot", "editor", "storytelling"],
@@ -122,6 +126,7 @@ const PROJECTS = [
     badge: "Concept",
     badgeClass: "cyan",
     accent: "linear-gradient(90deg,#6ef4ff,#ffd47a)",
+    thumb: "/shots/everythingphone.webp",
     featured: false,
     desc: "Unified mobile-first concept workspace reimagining everyday utilities, quick tools, and workflows inside one fast, zero-bloat web shell.",
     tags: ["app", "mobile", "productivity", "concept"],
@@ -133,6 +138,7 @@ const PROJECTS = [
     badge: "Math",
     badgeClass: "green",
     accent: "linear-gradient(90deg,#4ef2a6,#6ef4ff)",
+    thumb: "/shots/exeter-math-studio.webp",
     featured: false,
     desc: "Problem-first interactive mathematics studio inspired by Harkness pedagogy for building deep intuition through guided discovery.",
     tags: ["math", "exeter", "harkness", "learning"],
@@ -144,6 +150,7 @@ const PROJECTS = [
     badge: "Biology",
     badgeClass: "green",
     accent: "linear-gradient(90deg,#4ef2a6,#ffd47a)",
+    thumb: "/shots/biorecall-ap-biology.webp",
     featured: false,
     desc: "Active-recall mastery engine for AP Biology featuring spaced review, concept checks, and portable device-backup transfers.",
     tags: ["biology", "ap bio", "flashcards", "study"],
@@ -155,6 +162,7 @@ const PROJECTS = [
     badge: "Language",
     badgeClass: "coral",
     accent: "linear-gradient(90deg,#ff9c6e,#ffd47a)",
+    thumb: "/shots/luma-mandarin.webp",
     featured: false,
     desc: "Interactive Mandarin Chinese learning game combining visual memory hooks, character and tone drills, and edge progress tracking.",
     tags: ["mandarin", "chinese", "language", "game"],
@@ -166,6 +174,7 @@ const PROJECTS = [
     badge: "Language",
     badgeClass: "violet",
     accent: "linear-gradient(90deg,#a78bfa,#4ef2a6)",
+    thumb: "/shots/elsewhere-language-town.webp",
     featured: false,
     desc: "Playable neighborhood language immersion world where you explore everyday locations and practice vocabulary in context.",
     tags: ["language", "immersion", "town", "learning"],
@@ -177,6 +186,7 @@ const PROJECTS = [
     badge: "Sports IQ",
     badgeClass: "cyan",
     accent: "linear-gradient(90deg,#6ef4ff,#4ef2a6)",
+    thumb: "/shots/fieldcraft-hockey-iq.webp",
     featured: false,
     desc: "Interactive tactical field-hockey IQ trainer for reading spacing, passing lanes, pressing patterns, and split-second decisions.",
     tags: ["field hockey", "tactics", "sports", "training"],
@@ -386,7 +396,7 @@ function renderDirectory() {
     grid.innerHTML = `<div style="color:var(--muted);padding:16px 4px;">No matching projects found.</div>`;
     return;
   }
-  list.forEach((p) => grid.appendChild(makeCard(p, false)));
+  list.forEach((p) => grid.appendChild(makeCard(p, true)));
 }
 
 const searchEl = document.getElementById("project-search");
