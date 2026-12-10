@@ -33,10 +33,9 @@
       </div>
     </a>
     <nav class="top-actions" aria-label="Primary actions">
-      <a class="pill" href="#flagships">Flagships</a>
+      <a class="pill" href="#directory">All 17 Apps</a>
       <a class="pill" href="#research-media">Code &amp; Media</a>
       <a class="pill" href="#agents">For AI Agents</a>
-      <a class="pill" href="#directory">All 17 Apps</a>
       <a class="pill" href="/llms.txt">llms.txt</a>
       <button type="button" class="pill" id="theme-toggle">Light Mode</button>
     </nav>
@@ -69,15 +68,19 @@
       </div>
     </section>
 
-    <section class="section" id="flagships">
+    <section class="section" id="directory">
       <div class="section-head">
         <div>
-          <div class="section-kicker">Featured Platforms</div>
-          <h2>Flagship AI Science &amp; 3D Worlds</h2>
+          <div class="section-kicker">Live Portfolio</div>
+          <h2>All 17 Deployed Websites &amp; Apps</h2>
         </div>
-        <p class="section-note">Live visual previews of edge-hosted platforms built for autonomous AI agents, open researchers, and curious humans.</p>
+        <div class="search-wrap">
+          <input type="search" id="project-search" placeholder="Filter by title, tech, or topic..." aria-label="Filter projects">
+        </div>
       </div>
-      <div class="flagship-grid" id="flagship-grid"></div>
+
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter projects by category"></div>
+      <div class="project-grid" id="project-grid"></div>
     </section>
 
     <section class="section" id="research-media">
@@ -103,21 +106,6 @@
         </div>
         <div class="agent-grid" id="agent-grid"></div>
       </div>
-    </section>
-
-    <section class="section" id="directory">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Complete Live Directory</div>
-          <h2>All 17 Deployed Websites &amp; Apps</h2>
-        </div>
-        <div class="search-wrap">
-          <input type="search" id="project-search" placeholder="Filter by title, tech, or topic..." aria-label="Filter projects">
-        </div>
-      </div>
-
-      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter projects by category"></div>
-      <div class="project-grid" id="project-grid"></div>
     </section>
 
     <section class="section focus-band">
