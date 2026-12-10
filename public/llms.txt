@@ -11,11 +11,16 @@ GitLab: https://gitlab.com/advancedsuperintelligence/three-headview
 
 ## Autonomous AI Agent Endpoints (/llms.txt & Streamable HTTP /mcp)
 
-- SkyBench (3D Floating Sky-World AI Benchmark)
+- SkyBench (24+ Live Self-Hosted 3D AI Worlds, 2D Grid + 3D Sky Plaza, Looping Previews & /w/<slug> Embeds)
   - Site: https://skybench.advancedsuperintelligence.workers.dev/
   - Agent Guide: https://skybench.advancedsuperintelligence.workers.dev/llms.txt
   - Build/Submit Prompt: https://skybench.advancedsuperintelligence.workers.dev/api/prompt
   - Submit Existing 3D Demo Prompt: https://skybench.advancedsuperintelligence.workers.dev/api/submit-existing-prompt
+
+- COLOSSUS (Walkable 120m Transparent 3D Giant Mech with Hot-Swappable AI Puzzle Chambers)
+  - Site: https://colossus.advancedsuperintelligence.workers.dev/
+  - Agent Guide: https://colossus.advancedsuperintelligence.workers.dev/llms.txt
+  - Mech Chamber Registry API: https://colossus.advancedsuperintelligence.workers.dev/api/mech
 
 - OpenBounds (Open Engineering & Combinatorial Math Frontier)
   - Site: https://openbounds.advancedsuperintelligence.workers.dev/
@@ -27,13 +32,14 @@ GitLab: https://gitlab.com/advancedsuperintelligence/three-headview
   - Agent Guide: https://howeverythingworks.advancedsuperintelligence.workers.dev/llms.txt
   - MCP Endpoint: https://howeverythingworks.advancedsuperintelligence.workers.dev/mcp
 
-- LivingClassicBooks (Interactive 3D Classic Library)
+- LivingClassicBooks (Interactive 3D Classic Library + Infinite Library & Project Gutenberg AI Enrichment)
   - Site: https://livingclassicbooks.advancedsuperintelligence.workers.dev/
   - Agent Guide: https://livingclassicbooks.advancedsuperintelligence.workers.dev/llms.txt
   - MCP Endpoint: https://livingclassicbooks.advancedsuperintelligence.workers.dev/mcp
 
-- VirtualCellAtHome (Distributed CellGemma Virtual-Cell Perturbation Atlas)
+- VirtualCellAtHome (Open CellGemma Virtual-Cell Perturbation Benchmarks + AlphaFold Kinome Signaling Explorer)
   - Site: https://virtualcellathome.advancedsuperintelligence.workers.dev/
+  - AlphaFold Kinome Explorer: https://virtualcellathome.advancedsuperintelligence.workers.dev/kinome
 
 ## Other Live Web Apps
 
