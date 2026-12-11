@@ -25,21 +25,29 @@
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
   <header class="topbar">
-    <a class="brand" href="#top">
-      <img src="/favicon.svg" alt="ASI emblem" width="34" height="34">
-      <div>
-        <div class="brand-handle">@advancedsuperintelligence</div>
-        <div class="brand-sub">Open AI Science · 3D Worlds · Frontier Tech</div>
+    <a class="brand brand-plaque" href="#top">
+      <span class="brand-crest" aria-hidden="true">
+        <img src="/ui-frames/crest-emblem.webp" alt="" width="46" height="36">
+      </span>
+      <div class="brand-text">
+        <div class="brand-handle">@ADVANCEDSUPERINTELLIGENCE</div>
+        <div class="brand-sub">OPEN AI SCIENCE · 3D WORLDS · FRONTIER TECH // TITAN PROTOCOL</div>
       </div>
     </a>
     <nav class="top-actions" aria-label="Primary actions">
-      <a class="pill" href="#directory">All 17 Apps</a>
+      <a class="pill active" href="#directory">All 17 Apps</a>
       <a class="pill" href="#research-media">Code &amp; Media</a>
       <a class="pill" href="#agents">For AI Agents</a>
+      <a class="pill" href="https://skybench.advancedsuperintelligence.workers.dev/">SkyBench 3D</a>
       <a class="pill" href="/llms.txt">llms.txt</a>
-      <button type="button" class="pill" id="theme-toggle">Light Mode</button>
+      <button type="button" class="pill theme-pill" id="theme-toggle">Light Mode</button>
     </nav>
   </header>
+
+  <section class="titan-hero" aria-hidden="true">
+    <div class="titan-hero-bg"></div>
+    <div class="titan-hero-vignette"></div>
+  </section>
 
   <main class="wrap" id="top">
     <section class="hero">

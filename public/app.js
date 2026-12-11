@@ -481,7 +481,7 @@ if (bgCanvas) {
         const d = Math.hypot(dx, dy);
         if (d < 155) {
           const a = (1 - d / 155) * (light ? 0.1 : 0.14);
-          ctx.strokeStyle = light ? `rgba(22,74,160,${a})` : `rgba(110,244,255,${a})`;
+          ctx.strokeStyle = light ? `rgba(169,109,16,${a})` : `rgba(229,184,92,${a})`;
           ctx.beginPath();
           ctx.moveTo(nodes[i].x * w, nodes[i].y * h);
           ctx.lineTo(nodes[j].x * w, nodes[j].y * h);
