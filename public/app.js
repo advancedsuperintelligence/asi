@@ -1,5 +1,17 @@
 const PROJECTS = [
   {
+    title: "AITokenMaximizer",
+    url: "https://aitokenmaximizer.advancedsuperintelligence.workers.dev",
+    category: "AI Science",
+    badge: "New · -60% Burn + 24h Router",
+    badgeClass: "gold",
+    accent: "linear-gradient(90deg,#ffd47a,#3ee898)",
+    thumb: "/shots/aitokenmaximizer.webp?v=1",
+    featured: true,
+    desc: "Zero-trust AI coding quota router and 50-turn token-compression benchmark registry: pin prefix caches to cut daily burn 60%, calculate subscription breakage, and route expiring 24h reset tokens into local tests or 7 public-good platforms via /llms.txt and /mcp.",
+    tags: ["ai agents", "token efficiency", "mcp", "quota router", "benchmarks", "open science", "workers"],
+  },
+  {
     title: "SkyBench",
     url: "https://skybench.advancedsuperintelligence.workers.dev/",
     category: "3D & Spatial",
@@ -213,7 +225,7 @@ const SHOWCASE_ITEMS = [
     badgeClass: "gold",
     meta: "0BSD / CC0-1.0",
     accent: "linear-gradient(90deg,#ffd47a,#6ef4ff)",
-    desc: "Public-domain repositories powering OpenBounds, VirtualCellAtHome, SkyBench, COLOSSUS, HowEverythingWorksAtHome, and LivingClassicBooks.",
+    desc: "Public-domain repositories powering AITokenMaximizer, OpenBounds, VirtualCellAtHome, SkyBench, COLOSSUS, HowEverythingWorksAtHome, and LivingClassicBooks.",
   },
   {
     title: "GitLab: three-headview",
@@ -245,6 +257,13 @@ const SHOWCASE_ITEMS = [
 ];
 
 const AGENT_ENDPOINTS = [
+  {
+    name: "AITokenMaximizer",
+    role: "Cut 50-turn token burn 60% & route expiring 24h reset quota across 7 platforms",
+    llms: "https://aitokenmaximizer.advancedsuperintelligence.workers.dev/llms.txt",
+    mcp: "https://aitokenmaximizer.advancedsuperintelligence.workers.dev/mcp",
+    mcpLabel: "/mcp",
+  },
   {
     name: "SkyBench",
     role: "Build & submit playable 3D WebGL worlds (24+ live, /w/<slug> embeds)",

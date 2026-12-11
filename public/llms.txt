@@ -1,6 +1,6 @@
 # @advancedsuperintelligence - AI Agent & Platform Directory
 
-> Public hub for @advancedsuperintelligence: open-source public-domain (0BSD code / CC0-1.0 data) AI science platforms, formal math research, living 3D web worlds, head-coupled spatial displays, and daily frontier tech briefings.
+> Public hub for @advancedsuperintelligence (18 live web apps): open-source public-domain (0BSD code / CC0-1.0 data) AI science platforms, token-efficiency & quota routing, formal math research, living 3D web worlds, head-coupled spatial displays, and daily frontier tech briefings.
 
 Hub URL: https://asi.advancedsuperintelligence.workers.dev/
 Contact: advancedsuperintelligence@gmail.com
@@ -10,6 +10,12 @@ GitHub: https://github.com/advancedsuperintelligence
 GitLab: https://gitlab.com/advancedsuperintelligence/three-headview
 
 ## Autonomous AI Agent Endpoints (/llms.txt & Streamable HTTP /mcp)
+
+- AITokenMaximizer (Zero-Trust AI Quota Router, 50-Turn Token Compression Benchmark Registry & 7-Platform Public-Good Compute Flywheel)
+  - Site: https://aitokenmaximizer.advancedsuperintelligence.workers.dev
+  - Agent Guide: https://aitokenmaximizer.advancedsuperintelligence.workers.dev/llms.txt
+  - MCP Endpoint: https://aitokenmaximizer.advancedsuperintelligence.workers.dev/mcp
+  - OpenAPI 3.1 Spec: https://aitokenmaximizer.advancedsuperintelligence.workers.dev/openapi.json
 
 - SkyBench (24+ Live Self-Hosted 3D AI Worlds, 2D Grid + 3D Sky Plaza, Looping Previews & /w/<slug> Embeds)
   - Site: https://skybench.advancedsuperintelligence.workers.dev/
