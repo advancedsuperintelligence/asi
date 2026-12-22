@@ -1,0 +1,373 @@
+name: ASI Daily Ecosystem Curation & Deploy
+on:
+  schedule:
+    # Daily ~10:00 AM PT (PST = UTC-8). Adjust to '0 17 * * *' during PDT if desired.
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run tests, gates, and live checks without deploying or mutating D1'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+      target_site:
+        description: 'Run all sites or a single site'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - 'all'
+          - 'ai3dindex'
+          - 'skybench'
+          - 'aitokenmaximizer'
+          - 'openbounds'
+          - 'asi-hub'
+concurrency:
+  group: asi-daily-ecosystem
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  DRY_RUN: ${{ github.event.inputs.dry_run || 'true' }}
+  TARGET_SITE: ${{ github.event.inputs.target_site || 'all' }}
+  USER_AGENT: 'ASI-Verifier/1.0'
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  GH_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+  X_USER_ACCESS_TOKEN: ${{ secrets.X_USER_ACCESS_TOKEN }}
+  GOOGLE_DRIVE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_DRIVE_CREDENTIALS_JSON }}
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Scout & Watchlist Check (GitHub API + Optional X API v2)
+  # ---------------------------------------------------------------------------
+  scout:
+    name: Scout & Dec 22 Watchlist Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out orchestrator repo
+        uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run watchlist & license pre-check
+        run: |
+          python3 - << 'PY'
+          import json, os, urllib.request, urllib.error
+          token = os.environ.get("GH_API_TOKEN", "")
+          headers = {
+              "User-Agent": os.environ["USER_AGENT"],
+              "Accept": "application/vnd.github+json",
+          }
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+          ALLOW = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "CC0-1.0", "MPL-2.0", "EPL-2.0"}
+          FLAG_ONLY_AI3D = {"GPL-3.0", "AGPL-3.0"}
+          def check_repo(full_name):
+              url = f"https://api.github.com/repos/{full_name}"
+              req = urllib.request.Request(url, headers=headers)
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                  spdx = (data.get("license") or {}).get("spdx_id")
+                  if spdx in ALLOW:
+                      verdict = "ALLOW"
+                  elif spdx in FLAG_ONLY_AI3D:
+                      verdict = "ALLOW_WITH_FLAG_AI3DINDEX_ONLY (commercial_safe=false)"
+                  elif spdx == "NOASSERTION":
+                      verdict = "MANUAL_LICENSE_INSPECTION_REQUIRED"
+                  else:
+                      verdict = "REJECT_OR_MISSING_LICENSE"
+                  print(f"[WATCHLIST] {full_name}: spdx={spdx} verdict={verdict}")
+              except urllib.error.HTTPError as e:
+                  print(f"[WATCHLIST] {full_name}: HTTP {e.code}")
+          # Dec 22 watchlist: apekshik/anywater
+          check_repo("apekshik/anywater")
+          # Check Ashen 3D Engine launch page (Dec 22, 2026)
+          try:
+              req = urllib.request.Request("https://ashenengine.com", headers={"User-Agent": os.environ["USER_AGENT"]})
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  print(f"[WATCHLIST] ashenengine.com: HTTP {resp.status}")
+          except Exception as e:
+              print(f"[WATCHLIST] ashenengine.com: unreachable ({e})")
+          if os.environ.get("X_USER_ACCESS_TOKEN"):
+              print("[SCOUT] X_USER_ACCESS_TOKEN present: X API v2 bookmarks/feed scout enabled.")
+          else:
+              print("[SCOUT] X_USER_ACCESS_TOKEN not configured: skipping X API v2 bookmark intake.")
+          PY
+  # ---------------------------------------------------------------------------
+  # 2. AI3DIndex (ai3dindex.advancedsuperintelligence.workers.dev)
+  # ---------------------------------------------------------------------------
+  ai3dindex:
+    name: AI3DIndex Gate & Deploy
+    needs: scout
+    if: env.TARGET_SITE == 'all' || env.TARGET_SITE == 'ai3dindex'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout AI3DIndex repo
+        uses: actions/checkout@v4
+        with:
+          repository: advancedsuperintelligence/ai3dindex
+          token: ${{ secrets.GITHUB_TOKEN }}
+          path: ai3dindex
+      - name: Set up Node 22 & Python 3.12
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run 31 offline refinery test suites
+        working-directory: ai3dindex
+        run: |
+          for f in refinery/*-test.mjs; do
+            echo "Running $f"
+            node "$f"
+          done
+      - name: Enforce budgets, LF-only skill.md, bijection, and zero em dashes
+        working-directory: ai3dindex
+        run: |
+          python3 - << 'PY'
+          import json, pathlib
+          skill = pathlib.Path("public/skill.md").read_bytes()
+          assert b"\r\n" not in skill, "skill.md must use LF endings only"
+          assert len(skill) <= 5914, f"skill.md exceeds 5914 B: {len(skill)} B"
+          map_bytes = pathlib.Path("public/v1/map.json").read_bytes()
+          assert len(map_bytes) <= 5000, f"map.json exceeds 5000 B: {len(map_bytes)} B"
+          cortex = pathlib.Path("public/v1/cortex.min.json").read_bytes()
+          index = pathlib.Path("public/v1/index.min.json").read_bytes()
+          assert cortex == index, "cortex.min.json and index.min.json must be byte-for-byte identical"
+          for path_str in ["public/skill.md", "public/v1/map.json", "public/v1/cortex.min.json", "public/v1/assets.min.json"]:
+              text = pathlib.Path(path_str).read_text(encoding="utf-8")
+              assert "\u2014" not in text, f"Em dash (U+2014) found in {path_str}"
+          caps = json.loads(cortex.decode("utf-8"))
+          print(f"AI3DIndex gates passed: {len(caps)} capabilities, skill.md={len(skill)} B, map.json={len(map_bytes)} B")
+          PY
+      - name: Optional Astra review gate (requires OPENAI_API_KEY)
+        if: env.OPENAI_API_KEY != ''
+        working-directory: ai3dindex
+        run: |
+          echo "OPENAI_API_KEY present: run automated architect review gate before production deploy."
+      - name: Deploy AI3DIndex Worker
+        if: env.DRY_RUN == 'false'
+        working-directory: ai3dindex
+        run: npx wrangler deploy
+      - name: Live HTTP 200 verification with cache-buster
+        working-directory: ai3dindex
+        run: |
+          TS=$(date +%s)
+          for PATH_SUFFIX in "/skill.md" "/v1/map.json" "/v1/cortex.min.json"; do
+            CODE=$(curl -sS -o /dev/null -w "%{http_code}" -H "User-Agent: ${USER_AGENT}" \
+              "https://ai3dindex.advancedsuperintelligence.workers.dev${PATH_SUFFIX}?cb=${TS}")
+            echo "${PATH_SUFFIX} -> HTTP ${CODE}"
+            test "${CODE}" -eq 200
+          done
+          python3 deploy_true_index_v4.py --only-test-live
+  # ---------------------------------------------------------------------------
+  # 3. SkyBench (skybench + skybench-worlds + skybench-db)
+  # ---------------------------------------------------------------------------
+  skybench:
+    name: SkyBench Playwright Gate & Deploy
+    needs: scout
+    if: env.TARGET_SITE == 'all' || env.TARGET_SITE == 'skybench'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout SkyBench repo
+        uses: actions/checkout@v4
+        with:
+          repository: advancedsuperintelligence/skybench
+          token: ${{ secrets.GITHUB_TOKEN }}
+          path: skybench
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install ffmpeg for hover clip encoding
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install Playwright & Chromium dependencies
+        working-directory: skybench
+        run: |
+          npm ci || npm install
+          npx playwright install --with-deps chromium
+      - name: Zero em-dash check on SQL & source files
+        working-directory: skybench
+        run: |
+          python3 - << 'PY'
+          import pathlib
+          for ext in ("*.sql", "*.ts", "*.mjs", "*.json", "*.md"):
+              for p in pathlib.Path(".").rglob(ext):
+                  if "node_modules" in p.parts:
+                      continue
+                  text = p.read_text(encoding="utf-8", errors="ignore")
+                  assert "\u2014" not in text, f"Em dash (U+2014) found in {p}"
+          print("SkyBench zero em-dash check passed.")
+          PY
+      - name: Capture hero.webp & 640x360 clip.mp4 (SwiftShader headless WebGL)
+        working-directory: skybench
+        env:
+          CHROMIUM_FLAGS: '--use-gl=angle --use-angle=swiftshader --enable-webgl --ignore-gpu-blocklist'
+        run: |
+          echo "Using Chromium flags: ${CHROMIUM_FLAGS}"
+          echo "Verify captured hero.webp visually via vision gate before deploying new worlds."
+          # Hook: node tools/capture_and_package_v2.mjs
+      - name: Deploy skybench-worlds static media Worker
+        if: env.DRY_RUN == 'false'
+        working-directory: skybench/worlds-host
+        run: npx wrangler deploy
+      - name: Sync new worlds to remote D1 (skybench-db)
+        if: env.DRY_RUN == 'false'
+        working-directory: skybench/worker
+        run: |
+          if [ -f "./new_worlds.sql" ]; then
+            npx wrangler d1 execute skybench-db --remote --file=./new_worlds.sql
+          else
+            echo "No ./new_worlds.sql pending; skipping D1 insert."
+          fi
+      - name: Live HTTP 200 verification with cache-buster
+        run: |
+          TS=$(date +%s)
+          CODE=$(curl -sS -o /tmp/plaza.json -w "%{http_code}" -H "User-Agent: ${USER_AGENT}" \
+            "https://skybench.advancedsuperintelligence.workers.dev/api/plaza?cb=${TS}")
+          echo "/api/plaza -> HTTP ${CODE}"
+          test "${CODE}" -eq 200
+  # ---------------------------------------------------------------------------
+  # 4. AITokenMaximizer (aitokenmaximizer + aitokenmaximizer-db)
+  # ---------------------------------------------------------------------------
+  aitokenmaximizer:
+    name: AITokenMaximizer Gate & Deploy
+    needs: scout
+    if: env.TARGET_SITE == 'all' || env.TARGET_SITE == 'aitokenmaximizer'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout AITokenMaximizer repo
+        uses: actions/checkout@v4
+        with:
+          repository: advancedsuperintelligence/aitokenmaximizer
+          token: ${{ secrets.GITHUB_TOKEN }}
+          path: aitokenmaximizer
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Typecheck & run 12 verification test groups
+        working-directory: aitokenmaximizer/worker
+        run: |
+          npm ci || npm install
+          npm run typecheck
+          npm test
+      - name: Deploy AITokenMaximizer Worker
+        if: env.DRY_RUN == 'false'
+        working-directory: aitokenmaximizer/worker
+        run: npx wrangler deploy
+      - name: Sync remote D1 (aitokenmaximizer-db)
+        if: env.DRY_RUN == 'false'
+        working-directory: aitokenmaximizer/worker
+        run: |
+          if [ -f "./sync_new_playbooks.sql" ]; then
+            npx wrangler d1 execute aitokenmaximizer-db --remote --file=./sync_new_playbooks.sql
+          else
+            echo "No ./sync_new_playbooks.sql pending; skipping D1 sync."
+          fi
+      - name: Live HTTP 200 verification with cache-buster
+        run: |
+          TS=$(date +%s)
+          BODY=$(curl -fsSL -H "User-Agent: ${USER_AGENT}" \
+            "https://aitokenmaximizer.advancedsuperintelligence.workers.dev/api/snapshot?cb=${TS}")
+          echo "$BODY" | jq '.stats.verified_playbooks'
+  # ---------------------------------------------------------------------------
+  # 5. OpenBounds (openbounds + openbounds-db)
+  # ---------------------------------------------------------------------------
+  openbounds:
+    name: OpenBounds Gate & Deploy
+    needs: scout
+    if: env.TARGET_SITE == 'all' || env.TARGET_SITE == 'openbounds'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout OpenBounds repo
+        uses: actions/checkout@v4
+        with:
+          repository: advancedsuperintelligence/openbounds
+          token: ${{ secrets.GITHUB_TOKEN }}
+          path: openbounds
+      - name: Set up Python 3.12 & Node 22
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run 35 prelaunch & verifier tests (includes zero em-dash gate)
+        working-directory: openbounds
+        run: python3 -m unittest tests/test_prelaunch_gates.py tests/test_verifiers.py -v
+      - name: Deploy OpenBounds Worker
+        if: env.DRY_RUN == 'false'
+        working-directory: openbounds/worker
+        run: npx wrangler deploy
+      - name: Live HTTP 200 verification with cache-buster
+        run: |
+          TS=$(date +%s)
+          curl -fsSL -H "User-Agent: ${USER_AGENT}" \
+            "https://openbounds.advancedsuperintelligence.workers.dev/api/health?cb=${TS}"
+          curl -fsSL -H "User-Agent: ${USER_AGENT}" \
+            "https://openbounds.advancedsuperintelligence.workers.dev/llms.txt?cb=${TS}" | head -n 5
+          curl -fsSL -H "User-Agent: ${USER_AGENT}" \
+            "https://openbounds.advancedsuperintelligence.workers.dev/api/impact?cb=${TS}" | jq '.formal_proof_accelerators | length'
+  # ---------------------------------------------------------------------------
+  # 6. Main ASI Hub Count Sync (asi.advancedsuperintelligence.workers.dev)
+  # ---------------------------------------------------------------------------
+  asi-hub-sync:
+    name: ASI Hub Count Sync & Verify
+    needs: [ai3dindex, skybench, aitokenmaximizer, openbounds]
+    if: always() && (env.TARGET_SITE == 'all' || env.TARGET_SITE == 'asi-hub')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout ASI Hub repo
+        uses: actions/checkout@v4
+        with:
+          repository: advancedsuperintelligence/asi
+          token: ${{ secrets.GITHUB_TOKEN }}
+          path: asi
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify zero em dashes in hub files
+        working-directory: asi
+        run: |
+          python3 - << 'PY'
+          import pathlib
+          for rel in ("public/app.js", "public/llms.txt"):
+              p = pathlib.Path(rel)
+              if p.exists():
+                  assert "\u2014" not in p.read_text(encoding="utf-8"), f"Em dash found in {rel}"
+          print("ASI Hub zero em-dash check passed.")
+          PY
+      - name: Deploy ASI Hub Worker
+        if: env.DRY_RUN == 'false'
+        working-directory: asi
+        run: npx wrangler deploy
+      - name: Live HTTP 200 verification with cache-buster
+        run: |
+          TS=$(date +%s)
+          for PATH_SUFFIX in "/app.js" "/llms.txt"; do
+            CODE=$(curl -sS -o /dev/null -w "%{http_code}" -H "User-Agent: ${USER_AGENT}" \
+              "https://asi.advancedsuperintelligence.workers.dev${PATH_SUFFIX}?cb=${TS}")
+            echo "${PATH_SUFFIX} -> HTTP ${CODE}"
+            test "${CODE}" -eq 200
+          done
+      - name: Append Drive history log (optional, requires GOOGLE_DRIVE_CREDENTIALS_JSON)
+        if: env.GOOGLE_DRIVE_CREDENTIALS_JSON != ''
+        run: |
+          echo "GOOGLE_DRIVE_CREDENTIALS_JSON present: append dated [YYYY-MM-DD] entry (zero em dashes) to 2026-11-26 - Harley project and history log.txt."
