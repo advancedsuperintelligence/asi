@@ -106,7 +106,7 @@ jobs:
   ai3dindex:
     name: AI3DIndex Gate & Deploy
     needs: scout
-    if: env.TARGET_SITE == 'all' || env.TARGET_SITE == 'ai3dindex'
+    if: ${{ (inputs.target_site || 'all') == 'all' || inputs.target_site == 'ai3dindex' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -175,7 +175,7 @@ jobs:
   skybench:
     name: SkyBench Playwright Gate & Deploy
     needs: scout
-    if: env.TARGET_SITE == 'all' || env.TARGET_SITE == 'skybench'
+    if: ${{ (inputs.target_site || 'all') == 'all' || inputs.target_site == 'skybench' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -245,7 +245,7 @@ jobs:
   aitokenmaximizer:
     name: AITokenMaximizer Gate & Deploy
     needs: scout
-    if: env.TARGET_SITE == 'all' || env.TARGET_SITE == 'aitokenmaximizer'
+    if: ${{ (inputs.target_site || 'all') == 'all' || inputs.target_site == 'aitokenmaximizer' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -290,7 +290,7 @@ jobs:
   openbounds:
     name: OpenBounds Gate & Deploy
     needs: scout
-    if: env.TARGET_SITE == 'all' || env.TARGET_SITE == 'openbounds'
+    if: ${{ (inputs.target_site || 'all') == 'all' || inputs.target_site == 'openbounds' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -329,7 +329,7 @@ jobs:
   asi-hub-sync:
     name: ASI Hub Count Sync & Verify
     needs: [ai3dindex, skybench, aitokenmaximizer, openbounds]
-    if: always() && (env.TARGET_SITE == 'all' || env.TARGET_SITE == 'asi-hub')
+    if: ${{ always() && ((inputs.target_site || 'all') == 'all' || inputs.target_site == 'asi-hub') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
