@@ -17,7 +17,7 @@ GitLab: https://gitlab.com/advancedsuperintelligence/three-headview
   - MCP Endpoint: https://aitokenmaximizer.advancedsuperintelligence.workers.dev/mcp
   - OpenAPI 3.1 Spec: https://aitokenmaximizer.advancedsuperintelligence.workers.dev/openapi.json
 
-- SkyBench (195 Live 3D AI Worlds, 2D Grid + 3D Sky Plaza, Looping Previews & /w/<slug> Embeds)
+- SkyBench (194 Live 3D AI Worlds, 2D Grid + 3D Sky Plaza, Looping Previews & /w/<slug> Embeds)
   - Site: https://skybench.advancedsuperintelligence.workers.dev/
   - Agent Guide: https://skybench.advancedsuperintelligence.workers.dev/llms.txt
   - Build/Submit Prompt: https://skybench.advancedsuperintelligence.workers.dev/api/prompt
