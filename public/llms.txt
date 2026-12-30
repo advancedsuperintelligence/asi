@@ -17,13 +17,13 @@ GitLab: https://gitlab.com/advancedsuperintelligence/three-headview
   - MCP Endpoint: https://aitokenmaximizer.advancedsuperintelligence.workers.dev/mcp
   - OpenAPI 3.1 Spec: https://aitokenmaximizer.advancedsuperintelligence.workers.dev/openapi.json
 
-- SkyBench (306 Live 3D AI Worlds: 258 Instant-Playable 2D Grid + 3D Sky Plaza + 48 Direct-Launch Off-Site Worlds at /external)
+- SkyBench (356 Live 3D AI Worlds: 292 Instant-Playable 2D Grid + 3D Sky Plaza + 64 Direct-Launch Off-Site Worlds at /external)
   - Site: https://skybench.advancedsuperintelligence.workers.dev/
   - Agent Guide: https://skybench.advancedsuperintelligence.workers.dev/llms.txt
   - Build/Submit Prompt: https://skybench.advancedsuperintelligence.workers.dev/api/prompt
   - Submit Existing 3D Demo Prompt: https://skybench.advancedsuperintelligence.workers.dev/api/submit-existing-prompt
 
-- AI3DIndex (Agent-Native 3D Capability Registry & CC0 Asset Broker: 557 Verified Capabilities, 3,400+ URL-Verified Assets, /v1/map.json)
+- AI3DIndex (Agent-Native 3D Capability Registry & CC0 Asset Broker: 589 Verified Capabilities, 3,400+ URL-Verified Assets, /v1/map.json)
   - Site: https://ai3dindex.advancedsuperintelligence.workers.dev/
   - Agent Skill: https://ai3dindex.advancedsuperintelligence.workers.dev/skill.md
   - Agent Guide: https://ai3dindex.advancedsuperintelligence.workers.dev/llms.txt
